@@ -1,5 +1,8 @@
-CabFlip Build Complete
+TurfFlip Build Complete
 
-Backend: ~/Documents/git/cabflip/
-Frontend: ~/Documents/git/cabflip/frontend/
+Backend: ~/Documents/git/turfflip/
+Frontend: ~/Documents/git/turfflip/frontend/
 Stack: NestJS + MongoDB + GraphQL + FFmpeg + TTS + Cloudinary | Next.js + Material UI
+Repo: https://github.com/sinjin-haus1/turfflip
+Trello: https://trello.com/c/BZrWUClG/67-turfflip-ai-before-after-video-for-artificial-turf-installers (DOING)
+Verified: tsc --noEmit PASS | Jest 8/8 PASS | next build (9 routes) PASS

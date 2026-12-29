@@ -1,0 +1,5 @@
+CabFlip Build Complete
+
+Backend: ~/Documents/git/cabflip/
+Frontend: ~/Documents/git/cabflip/frontend/
+Stack: NestJS + MongoDB + GraphQL + FFmpeg + TTS + Cloudinary | Next.js + Material UI

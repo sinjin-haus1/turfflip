@@ -1,0 +1,183 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type Account {
+  _id: ID!
+  businessName: String!
+  turfSpecialty: String!
+  createdAt: DateTime!
+  email: String!
+  updatedAt: DateTime!
+}
+
+enum AccountStatus {
+  CONNECTED
+  REVOKED
+}
+
+enum AspectRatio {
+  R1_1
+  R9_16
+  R16_9
+}
+
+type AuthResponse {
+  account: Account!
+  token: String!
+}
+
+type TurfJob {
+  _id: ID!
+  accountId: String!
+  afterImageUrl: String
+  beforeImageUrl: String
+  turfMaterial: TurfMaterial!
+  createdAt: DateTime!
+  description: String
+  jobType: JobType!
+  yardStyle: YardStyle!
+  location: String
+  updatedAt: DateTime!
+}
+
+enum TurfMaterial {
+  BLENDED
+  NYLON
+  POLYETHYLENE
+  POLYPROPYLENE
+  RECYCLED
+  RUBBER
+}
+
+input ConnectSocialInput {
+  accessToken: String!
+  platform: Platform!
+  refreshToken: String
+  username: String
+}
+
+input CreateTurfJobInput {
+  afterImageUrl: String
+  beforeImageUrl: String
+  turfMaterial: TurfMaterial!
+  description: String
+  jobType: JobType!
+  yardStyle: YardStyle!
+  location: String
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+input GenerateVideoInput {
+  afterImageUrl: String!
+  aspectRatio: AspectRatio!
+  beforeImageUrl: String!
+  turfJobId: String
+  narrationScript: String
+  style: VideoStyle!
+}
+
+enum JobType {
+  CUSTOM_COLOR
+  INSTALL
+  PET_FRIENDLY
+  REFRESH
+  REPAIR
+  REPLACE
+}
+
+enum YardStyle {
+  COMMERCIAL
+  COURTYARD
+  DOG_PARK
+  FULL_BACKYARD
+  ROOFTOP
+  SMALL_PATIO
+}
+
+input LoginInput {
+  email: String!
+  password: String!
+}
+
+type Mutation {
+  connectSocial(input: ConnectSocialInput!): SocialAccount!
+  createTurfJob(input: CreateTurfJobInput!): TurfJob!
+  generateVideo(input: GenerateVideoInput!): Video!
+  login(input: LoginInput!): AuthResponse!
+  postVideo(platform: Platform!, videoId: ID!): PostVideoResponse!
+  register(input: RegisterInput!): AuthResponse!
+}
+
+enum Platform {
+  INSTAGRAM
+  TIKTOK
+  YOUTUBE
+}
+
+type PostVideoResponse {
+  postUrl: String!
+  success: Boolean!
+}
+
+type Query {
+  turfJob(id: ID!): TurfJob
+  me: Account!
+  myTurfJobs: [TurfJob!]!
+  mySocialAccounts: [SocialAccount!]!
+  myVideos: [Video!]!
+  video(id: ID!): Video
+}
+
+input RegisterInput {
+  businessName: String!
+  turfSpecialty: String!
+  email: String!
+  password: String!
+}
+
+type SocialAccount {
+  _id: ID!
+  accessToken: String
+  accountId: String!
+  createdAt: DateTime!
+  platform: Platform!
+  refreshToken: String
+  status: AccountStatus!
+  updatedAt: DateTime!
+  username: String
+}
+
+type Video {
+  _id: ID!
+  accountId: String!
+  aspectRatio: AspectRatio!
+  turfJobId: String
+  createdAt: DateTime!
+  errorMessage: String
+  narrationUrl: String
+  outputUrl: String
+  status: VideoStatus!
+  style: VideoStyle!
+  updatedAt: DateTime!
+}
+
+enum VideoStatus {
+  COMPLETED
+  FAILED
+  GENERATING
+  PENDING
+}
+
+enum VideoStyle {
+  BEFORE_AFTER
+  DRONE_TRANSFORM
+  FULL_YARD_REVEAL
+  PET_FRIENDLY
+  SEAM_DETAIL
+  TURF_REVEAL
+}

@@ -1,7 +1,7 @@
 {
   "name": "turfflip",
   "version": "0.0.1",
-  "description": "Faceless AI video generator for cabinet refinishing contractors",
+  "description": "Faceless AI before/after video generator for artificial turf installers",
   "author": "",
   "private": true,
   "license": "UNLICENSED",
@@ -41,7 +41,8 @@
     "passport": "^0.7.0",
     "passport-jwt": "^4.0.1",
     "reflect-metadata": "^0.2.2",
-    "rxjs": "^7.8.1"
+    "rxjs": "^7.8.1",
+    "stripe": "^23.4.0"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.2.0",

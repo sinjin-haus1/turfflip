@@ -80,7 +80,7 @@ export default function RegisterPage() {
         <Card sx={{ bgcolor: 'background.paper' }}>
           <CardContent sx={{ p: 4 }}>
             <Typography variant="h4" sx={{ mb: 1, textAlign: 'center', fontWeight: 700 }}>
-              <Box component="span" sx={{ color: '#FF6B35' }}>HVA</Box>Flip
+              <Box component="span" sx={{ color: '#FF6B35' }}>Turf</Box>Flip
             </Typography>
             <Typography variant="h5" sx={{ mb: 4, textAlign: 'center' }}>
               Create Your Account

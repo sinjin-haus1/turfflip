@@ -68,6 +68,26 @@ green, usable backyard in a single video.
   `#turfinstallation`, `#backyardmakeover`.
 - **Social publishing** — connect TikTok / Instagram / YouTube and publish straight from the
   dashboard.
+- **Stripe billing** — Starter / Pro / Team subscriptions with Stripe Checkout, webhook-driven
+  subscription state, customer portal, and per-plan monthly video quota enforced on generation.
+- **Deployment pipeline** — GitHub Actions CI (typecheck + jest + `next build`), Render blueprint
+  for API + static frontend, Dockerfile for container deploys.
+- **Launch assets** — landing page copy, cold email / DM / phone scripts, 30-day launch plan and
+  activation checklist in `LAUNCH.md`.
+
+---
+
+## Billing
+
+```graphql
+query { plans { tier name priceMonthly monthlyVideoQuota features } }
+query { myQuota { allowed used limit tier } }
+mutation { createCheckoutSession(tier: PRO) { url } }
+```
+
+Set `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` and the three `STRIPE_PRICE_*` ids in `.env`.
+Without a Stripe key the API still runs and returns a local checkout URL, so the flow is testable
+in development.
 
 ---
 
@@ -86,7 +106,8 @@ npm run dev              # http://localhost:3000
 ```
 
 **Environment:** `MONGODB_URI`, `JWT_SECRET`, `CLOUDINARY_*`, `OPENAI_API_KEY` (TTS),
-`TIKTOK_*` / `INSTAGRAM_*` / `YOUTUBE_*` for publishing. See `.env.example`.
+`TIKTOK_*` / `INSTAGRAM_*` / `YOUTUBE_*` for publishing, `STRIPE_*` for billing.
+See `.env.example`.
 
 ---
 

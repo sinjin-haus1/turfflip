@@ -29,7 +29,7 @@ export default function VideosPage() {
         <Container maxWidth="lg">
           <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <Typography variant="h5" sx={{ fontWeight: 700 }}>
-              <Box component="span" sx={{ color: '#FF6B35' }}>HVA</Box>Flip - My Videos
+              <Box component="span" sx={{ color: '#FF6B35' }}>Turf</Box>Flip - My Videos
             </Typography>
             <Button component={Link} href="/upload" variant="contained" sx={{ bgcolor: '#FF6B35', '&:hover': { bgcolor: '#E55A25' } }}>
               + New Video

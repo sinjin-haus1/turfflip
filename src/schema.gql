@@ -5,9 +5,9 @@
 type Account {
   _id: ID!
   businessName: String!
-  turfSpecialty: String!
   createdAt: DateTime!
   email: String!
+  turfSpecialty: String!
   updatedAt: DateTime!
 }
 
@@ -27,27 +27,9 @@ type AuthResponse {
   token: String!
 }
 
-type TurfJob {
-  _id: ID!
-  accountId: String!
-  afterImageUrl: String
-  beforeImageUrl: String
-  turfMaterial: TurfMaterial!
-  createdAt: DateTime!
-  description: String
-  jobType: JobType!
-  yardStyle: YardStyle!
-  location: String
-  updatedAt: DateTime!
-}
-
-enum TurfMaterial {
-  BLENDED
-  NYLON
-  POLYETHYLENE
-  POLYPROPYLENE
-  RECYCLED
-  RUBBER
+type CheckoutSession {
+  sessionId: String!
+  url: String!
 }
 
 input ConnectSocialInput {
@@ -60,11 +42,11 @@ input ConnectSocialInput {
 input CreateTurfJobInput {
   afterImageUrl: String
   beforeImageUrl: String
-  turfMaterial: TurfMaterial!
   description: String
   jobType: JobType!
-  yardStyle: YardStyle!
   location: String
+  turfMaterial: TurfMaterial!
+  yardStyle: YardStyle!
 }
 
 """
@@ -76,9 +58,9 @@ input GenerateVideoInput {
   afterImageUrl: String!
   aspectRatio: AspectRatio!
   beforeImageUrl: String!
-  turfJobId: String
   narrationScript: String
   style: VideoStyle!
+  turfJobId: String
 }
 
 enum JobType {
@@ -90,27 +72,39 @@ enum JobType {
   REPLACE
 }
 
-enum YardStyle {
-  COMMERCIAL
-  COURTYARD
-  DOG_PARK
-  FULL_BACKYARD
-  ROOFTOP
-  SMALL_PATIO
-}
-
 input LoginInput {
   email: String!
   password: String!
 }
 
 type Mutation {
+  billingPortalUrl: String!
+  cancelSubscription: String!
   connectSocial(input: ConnectSocialInput!): SocialAccount!
+  createCheckoutSession(tier: PlanTier!): CheckoutSession!
   createTurfJob(input: CreateTurfJobInput!): TurfJob!
   generateVideo(input: GenerateVideoInput!): Video!
   login(input: LoginInput!): AuthResponse!
   postVideo(platform: Platform!, videoId: ID!): PostVideoResponse!
   register(input: RegisterInput!): AuthResponse!
+  stripeWebhook: Boolean!
+}
+
+type Plan {
+  apiAccess: Boolean!
+  autoPosting: Boolean!
+  features: [String!]!
+  monthlyVideoQuota: Float!
+  name: String!
+  priceMonthly: Float!
+  seats: Float!
+  tier: PlanTier!
+}
+
+enum PlanTier {
+  PRO
+  STARTER
+  TEAM
 }
 
 enum Platform {
@@ -125,19 +119,29 @@ type PostVideoResponse {
 }
 
 type Query {
-  turfJob(id: ID!): TurfJob
   me: Account!
-  myTurfJobs: [TurfJob!]!
+  myQuota: QuotaStatus!
   mySocialAccounts: [SocialAccount!]!
+  mySubscription: Subscription!
+  myTurfJobs: [TurfJob!]!
   myVideos: [Video!]!
+  plans: [Plan!]!
+  turfJob(id: ID!): TurfJob
   video(id: ID!): Video
+}
+
+type QuotaStatus {
+  allowed: Boolean!
+  limit: Float!
+  tier: PlanTier!
+  used: Float!
 }
 
 input RegisterInput {
   businessName: String!
-  turfSpecialty: String!
   email: String!
   password: String!
+  turfSpecialty: String!
 }
 
 type SocialAccount {
@@ -152,17 +156,52 @@ type SocialAccount {
   username: String
 }
 
+type Subscription {
+  _id: ID!
+  accountId: String!
+  active: Boolean!
+  currentPeriodEnd: DateTime!
+  status: String!
+  stripeCustomerId: String!
+  stripeSubscriptionId: String!
+  tier: PlanTier!
+  videosUsedThisPeriod: Float!
+}
+
+type TurfJob {
+  _id: ID!
+  accountId: String!
+  afterImageUrl: String
+  beforeImageUrl: String
+  createdAt: DateTime!
+  description: String
+  jobType: JobType!
+  location: String
+  turfMaterial: TurfMaterial!
+  updatedAt: DateTime!
+  yardStyle: YardStyle!
+}
+
+enum TurfMaterial {
+  BLENDED
+  NYLON
+  POLYETHYLENE
+  POLYPROPYLENE
+  RECYCLED
+  RUBBER
+}
+
 type Video {
   _id: ID!
   accountId: String!
   aspectRatio: AspectRatio!
-  turfJobId: String
   createdAt: DateTime!
   errorMessage: String
   narrationUrl: String
   outputUrl: String
   status: VideoStatus!
   style: VideoStyle!
+  turfJobId: String
   updatedAt: DateTime!
 }
 
@@ -180,4 +219,13 @@ enum VideoStyle {
   PET_FRIENDLY
   SEAM_DETAIL
   TURF_REVEAL
+}
+
+enum YardStyle {
+  COMMERCIAL
+  COURTYARD
+  DOG_PARK
+  FULL_BACKYARD
+  ROOFTOP
+  SMALL_PATIO
 }

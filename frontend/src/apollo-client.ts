@@ -6,7 +6,7 @@ const httpLink = createHttpLink({
 });
 
 const authLink = setContext((_, { headers }) => {
-  const token = typeof window !== 'undefined' ? localStorage.getItem('hvaflip_token') : '';
+  const token = typeof window !== 'undefined' ? localStorage.getItem('turfflip_token') : '';
   return {
     headers: {
       ...headers,

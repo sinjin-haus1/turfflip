@@ -8,6 +8,7 @@ import { TurfJobsModule } from './turf-jobs/turf-jobs.module';
 import { VideosModule } from './videos/videos.module';
 import { SocialModule } from './social/social.module';
 import { CloudinaryModule } from './cloudinary/cloudinary.module';
+import { BillingModule } from './billing/billing.module';
 
 @Module({
   imports: [
@@ -25,6 +26,7 @@ import { CloudinaryModule } from './cloudinary/cloudinary.module';
     VideosModule,
     SocialModule,
     CloudinaryModule,
+    BillingModule,
   ],
 })
 export class AppModule {}

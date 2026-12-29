@@ -1,10 +1,11 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable, NotFoundException, BadRequestException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import { Video, VideoDocument, VideoStatus } from './schemas/video.schema';
 import { GenerateVideoInput } from './dto/generate-video.input';
 import { VideoGeneratorService } from './video-generator.service';
 import { TtsService } from './tts.service';
+import { BillingService } from '../billing/billing.service';
 
 @Injectable()
 export class VideosService {
@@ -12,15 +13,25 @@ export class VideosService {
     @InjectModel(Video.name) private videoModel: Model<VideoDocument>,
     private videoGenerator: VideoGeneratorService,
     private ttsService: TtsService,
+    private billingService: BillingService,
   ) {}
 
   async generateVideo(input: GenerateVideoInput, accountId: string): Promise<Video> {
+    const quota = await this.billingService.checkQuota(accountId);
+    if (!quota.allowed) {
+      throw new BadRequestException(
+        `Monthly video limit reached (${quota.used}/${quota.limit}). Upgrade your plan to keep generating.`,
+      );
+    }
+
     const video = new this.videoModel({
       ...input,
       accountId: accountId,
       status: VideoStatus.PENDING,
     });
     await video.save();
+
+    await this.billingService.recordVideoUsage(accountId);
 
     this.processVideoGeneration(video._id.toString(), input).catch(console.error);
 

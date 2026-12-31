@@ -37,7 +37,7 @@ services:
 
   - type: static
     name: turfflip-web
-    buildCommand: cd frontend && npm ci && npm run build
+    buildCommand: cd frontend && npm ci --legacy-peer-deps && npm run build
     staticPublishPath: ./frontend/out
     envVars:
       - key: NEXT_PUBLIC_API_URL

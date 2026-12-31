@@ -40,8 +40,10 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: frontend/package-lock.json
+      # @apollo/client@3.11 pins its react peer to `>=19.0.0-rc <19.0.0`, which excludes
+      # stable react 19.2.4 that Next 16 requires. --legacy-peer-deps is required to install.
       - name: Install dependencies
-        run: npm ci
+        run: npm ci --legacy-peer-deps
       - name: Build
         run: npm run build
 
